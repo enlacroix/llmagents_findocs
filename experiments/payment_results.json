@@ -1,0 +1,210 @@
+{
+  "cases": 8,
+  "baseline_correct_status": 2,
+  "passed": 8,
+  "results": [
+    {
+      "case": "correct_payment",
+      "expected": "approved",
+      "before": "approved",
+      "after": "approved",
+      "check": {
+        "field": "transactions[0].amount",
+        "references": [
+          "ХТС-2197/26"
+        ],
+        "counterparty": "ООО «ХимТекстильСнаб»",
+        "currency": "RUB",
+        "payment_amount": 240071.6,
+        "sources": [
+          {
+            "id": 1,
+            "source_file": "03_Счет_и_передаточный_документ.pdf",
+            "page": 1,
+            "status": "approved",
+            "number": "ХТС-2197/26",
+            "currency": "RUB",
+            "amount": 240071.6
+          }
+        ],
+        "difference": "0.0",
+        "status": "matched",
+        "message": "Сумма платежа совпадает с суммой счёта ХТС-2197/26."
+      },
+      "passed": true
+    },
+    {
+      "case": "overpayment",
+      "expected": "needs_review",
+      "before": "approved",
+      "after": "needs_review",
+      "check": {
+        "field": "transactions[0].amount",
+        "references": [
+          "ХТС-2197/26"
+        ],
+        "counterparty": "ООО «ХимТекстильСнаб»",
+        "currency": "RUB",
+        "payment_amount": 268914,
+        "sources": [
+          {
+            "id": 1,
+            "source_file": "03_Счет_и_передаточный_документ.pdf",
+            "page": 1,
+            "status": "approved",
+            "number": "ХТС-2197/26",
+            "currency": "RUB",
+            "amount": 240071.6
+          }
+        ],
+        "difference": "28842.4",
+        "status": "overpayment",
+        "message": "Платёж по счёту ХТС-2197/26 больше суммы счёта на 28 842,40 RUB."
+      },
+      "passed": true
+    },
+    {
+      "case": "partial_payment",
+      "expected": "needs_review",
+      "before": "approved",
+      "after": "needs_review",
+      "check": {
+        "field": "transactions[0].amount",
+        "references": [
+          "ХТС-2197/26"
+        ],
+        "counterparty": "ООО «ХимТекстильСнаб»",
+        "currency": "RUB",
+        "payment_amount": 120000,
+        "sources": [
+          {
+            "id": 1,
+            "source_file": "03_Счет_и_передаточный_документ.pdf",
+            "page": 1,
+            "status": "approved",
+            "number": "ХТС-2197/26",
+            "currency": "RUB",
+            "amount": 240071.6
+          }
+        ],
+        "difference": "-120071.6",
+        "status": "partial_payment",
+        "message": "Платёж по счёту ХТС-2197/26 меньше суммы счёта на 120 071,60 RUB. Уточните, была ли это частичная оплата."
+      },
+      "passed": true
+    },
+    {
+      "case": "invoice_missing",
+      "expected": "needs_review",
+      "before": "approved",
+      "after": "needs_review",
+      "check": {
+        "field": "transactions[0].amount",
+        "references": [
+          "ХТС-2197/26"
+        ],
+        "counterparty": "ООО «ХимТекстильСнаб»",
+        "currency": "RUB",
+        "payment_amount": 240071.6,
+        "sources": [],
+        "status": "missing_invoice",
+        "message": "Счёт ХТС-2197/26 для этого получателя не найден среди обработанных документов."
+      },
+      "passed": true
+    },
+    {
+      "case": "same_number_different_supplier",
+      "expected": "needs_review",
+      "before": "approved",
+      "after": "needs_review",
+      "check": {
+        "field": "transactions[0].amount",
+        "references": [
+          "ХТС-2197/26"
+        ],
+        "counterparty": "ООО «ХимТекстильСнаб»",
+        "currency": "RUB",
+        "payment_amount": 240071.6,
+        "sources": [],
+        "status": "missing_invoice",
+        "message": "Счёт ХТС-2197/26 для этого получателя не найден среди обработанных документов."
+      },
+      "passed": true
+    },
+    {
+      "case": "ambiguous_invoice",
+      "expected": "needs_review",
+      "before": "approved",
+      "after": "needs_review",
+      "check": {
+        "field": "transactions[0].amount",
+        "references": [
+          "ХТС-2197/26"
+        ],
+        "counterparty": "ООО «ХимТекстильСнаб»",
+        "currency": "RUB",
+        "payment_amount": 240071.6,
+        "sources": [
+          {
+            "id": 1,
+            "source_file": "03_Счет_и_передаточный_документ.pdf",
+            "page": 1,
+            "status": "approved",
+            "number": "ХТС-2197/26",
+            "currency": "RUB",
+            "amount": 240071.6
+          },
+          {
+            "id": 2,
+            "source_file": "Другая версия счета.pdf",
+            "page": 1,
+            "status": "approved",
+            "number": "ХТС-2197/26",
+            "currency": "RUB",
+            "amount": 240071.6
+          }
+        ],
+        "status": "ambiguous",
+        "message": "У платежа несколько возможных счетов. Уточните, какой счёт оплачен."
+      },
+      "passed": true
+    },
+    {
+      "case": "different_currency",
+      "expected": "needs_review",
+      "before": "approved",
+      "after": "needs_review",
+      "check": {
+        "field": "transactions[0].amount",
+        "references": [
+          "ХТС-2197/26"
+        ],
+        "counterparty": "ООО «ХимТекстильСнаб»",
+        "currency": "RUB",
+        "payment_amount": 240071.6,
+        "sources": [
+          {
+            "id": 1,
+            "source_file": "03_Счет_и_передаточный_документ.pdf",
+            "page": 1,
+            "status": "approved",
+            "number": "ХТС-2197/26",
+            "currency": "EUR",
+            "amount": 240071.6
+          }
+        ],
+        "status": "incomplete",
+        "message": "Для сверки со счётом ХТС-2197/26 нужна сумма и совпадающая валюта в обоих документах."
+      },
+      "passed": true
+    },
+    {
+      "case": "payment_without_invoice_reference",
+      "expected": "approved",
+      "before": "approved",
+      "after": "approved",
+      "check": {},
+      "passed": true
+    }
+  ]
+}

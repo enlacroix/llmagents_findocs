@@ -120,6 +120,15 @@ def get_document(document_id: int) -> dict | None:
         return connection.execute("SELECT * FROM documents WHERE id = %s", (document_id,)).fetchone()
 
 
+def list_invoices() -> list[dict]:
+    with connect() as connection:
+        return connection.execute(
+            "SELECT id, source_file, page, status, data FROM documents "
+            "WHERE document_type = 'invoice' AND jsonb_typeof(data) = 'object' "
+            "AND NOT issues @> '[{\"code\": \"schema\"}]'::jsonb ORDER BY id"
+        ).fetchall()
+
+
 def list_counterparties() -> list[dict]:
     with connect() as connection:
         return connection.execute("SELECT * FROM counterparties ORDER BY is_own_company DESC, name").fetchall()

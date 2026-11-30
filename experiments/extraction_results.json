@@ -1,0 +1,288 @@
+{
+  "pages": 20,
+  "mode": "fresh",
+  "model": "deepseek-flash",
+  "counts": {
+    "expected": {
+      "total": 92,
+      "fields": {
+        "document_type": 20,
+        "document_number": 15,
+        "document_date": 15,
+        "name": 18,
+        "inn": 12,
+        "total": 12
+      }
+    },
+    "rules": {
+      "total": 64,
+      "fields": {
+        "document_type": 20,
+        "document_number": 13,
+        "document_date": 10,
+        "inn": 4,
+        "name": 16,
+        "total": 1
+      }
+    },
+    "llm": {
+      "total": 85,
+      "fields": {
+        "document_type": 20,
+        "document_number": 15,
+        "document_date": 15,
+        "name": 14,
+        "inn": 9,
+        "total": 12
+      }
+    }
+  },
+  "documents": [
+    {
+      "case": "06_p1_invoice",
+      "ocr_sha256": "065284ccd7b98e6706dcd071e5b71a26e1d073f2a411715f9d9558c457543ee7",
+      "differences": {
+        "name": {
+          "expected": "ООО «ХимТекстильСнаб»",
+          "rules": "АО «Уралстройкредит»"
+        },
+        "total": {
+          "expected": 254755.52,
+          "rules": null
+        }
+      }
+    },
+    {
+      "case": "06_p2_transfer_document",
+      "ocr_sha256": "db1fa068c0711a60e2e8e9c6bd88935e3375afb8109dd2867c8eaeba3ee6ba62",
+      "differences": {
+        "document_number": {
+          "expected": "2311",
+          "rules": null
+        },
+        "document_date": {
+          "expected": "2026-10-08",
+          "rules": "2026-02-11"
+        },
+        "total": {
+          "expected": 254645.72,
+          "rules": null
+        }
+      }
+    },
+    {
+      "case": "07_p1_payment_order",
+      "ocr_sha256": "0bf6d1fc093780860732b5e2a4f9ebb2488dcb9bb0bdc8c8e82d963521401502",
+      "differences": {
+        "inn": {
+          "expected": "7700004127",
+          "rules": null
+        },
+        "total": {
+          "expected": 254755.52,
+          "rules": null
+        }
+      }
+    },
+    {
+      "case": "07_p2_payment_order",
+      "ocr_sha256": "5b2099d1d02e51145a290290f54feb481a879e8baeb34f21736f0301f7818eec",
+      "differences": {
+        "inn": {
+          "expected": "7700004127",
+          "rules": null
+        },
+        "total": {
+          "expected": 1490000.0,
+          "rules": null
+        }
+      }
+    },
+    {
+      "case": "08_p1_invoice",
+      "ocr_sha256": "73dd2bf0be02d2a314c555c0371e6eb44fb8744f5247bec243c1d1c2c7290e15",
+      "differences": {
+        "name": {
+          "expected": "ООО «ПраймКаст Альянс»",
+          "llm": null
+        },
+        "inn": {
+          "expected": "7700008614",
+          "rules": null,
+          "llm": null
+        }
+      }
+    },
+    {
+      "case": "08_p2_placement_registry",
+      "ocr_sha256": "47d52d8bd934e8edbf3abedabf7ce11226e5fcf92a172a4d57420baa8ffe1e39",
+      "differences": {}
+    },
+    {
+      "case": "09_p1_service_act",
+      "ocr_sha256": "83727efabcf1f5a01359e2436c5c9f6b3fe08bf1c5ae85e5f65626432a2e7e96",
+      "differences": {
+        "document_date": {
+          "expected": "2026-09-30",
+          "rules": "2026-04-01"
+        },
+        "total": {
+          "expected": 420000.0,
+          "rules": null
+        }
+      }
+    },
+    {
+      "case": "09_p2_participants_list",
+      "ocr_sha256": "4288818d810b736f4e6cf695e9ab664cb2ce237742ffa824dbc560b02bde5b42",
+      "differences": {}
+    },
+    {
+      "case": "10_p1_invoice",
+      "ocr_sha256": "d1b1f772f3dc954109d183a70254d31f74e8e752b5022c6c0a0dd37ccdfbda50",
+      "differences": {
+        "name": {
+          "expected": "ООО «МосАренда Плюс»",
+          "llm": null
+        },
+        "inn": {
+          "expected": "7702334671",
+          "rules": null,
+          "llm": null
+        },
+        "total": {
+          "expected": 312000.0,
+          "rules": null
+        }
+      }
+    },
+    {
+      "case": "10_p2_reconciliation_act",
+      "ocr_sha256": "ee654804a9886e6be2847bc103ec44915be9aa55b55a21013309a20819401008",
+      "differences": {
+        "name": {
+          "expected": "ООО «МосАренда Плюс»",
+          "llm": null
+        }
+      }
+    },
+    {
+      "case": "11_p1_bank_statement",
+      "ocr_sha256": "d8f2bef1041ef20f8fa8ea1aee5b4759e3ca90eb457532a629c58009a6dd9b61",
+      "differences": {}
+    },
+    {
+      "case": "11_p2_bank_statement",
+      "ocr_sha256": "64415b40c55b0676436acf36503ab37dd74e079e926d8393743182366e72bb26",
+      "differences": {}
+    },
+    {
+      "case": "12_p1_transport_order",
+      "ocr_sha256": "8fd00118c62cf8b1ffa9c79c49e5aeb2b2b95ae73ead26cac18839960dee8ab4",
+      "differences": {
+        "inn": {
+          "expected": "3906123450",
+          "rules": null
+        },
+        "total": {
+          "expected": 690000.0,
+          "rules": null
+        }
+      }
+    },
+    {
+      "case": "12_p2_vehicle_transfer_act",
+      "ocr_sha256": "3462d3b53ddd8a28c125ba16fbb1bf339563011e87bd65f492f6ddc20e7c6025",
+      "differences": {
+        "document_date": {
+          "expected": "2026-10-05",
+          "rules": "2026-09-22"
+        }
+      }
+    },
+    {
+      "case": "13_p1_insurance_policy",
+      "ocr_sha256": "e40ad574ab808c894617cdcd49c65d29b2f8d40d813fd149c4200a687862e797",
+      "differences": {
+        "document_number": {
+          "expected": "ГП-77 № 0411829",
+          "rules": null
+        },
+        "document_date": {
+          "expected": "2026-10-09",
+          "rules": "2021-03-12"
+        },
+        "total": {
+          "expected": 214600.0,
+          "rules": null
+        }
+      }
+    },
+    {
+      "case": "13_p2_invoice",
+      "ocr_sha256": "6a944e0233993335eb2c7130fd1f0089e3b08058d91d52b837ec4b8b00f2a4a1",
+      "differences": {
+        "name": {
+          "expected": "АО «Страховая компания «Гарант-Полис»»",
+          "llm": null
+        },
+        "inn": {
+          "expected": "7705098712",
+          "rules": null,
+          "llm": null
+        },
+        "total": {
+          "expected": 214600.0,
+          "rules": null
+        }
+      }
+    },
+    {
+      "case": "14_p1_power_of_attorney",
+      "ocr_sha256": "29e4aa754c24e748477d9155d0ee7114650bb058b3b09bb4140917782c806253",
+      "differences": {
+        "document_date": {
+          "expected": "2026-10-01",
+          "rules": "1997-03-14"
+        },
+        "name": {
+          "expected": "ООО «Чистые руки»",
+          "rules": "ООО «Балтийская Экспедиция»"
+        },
+        "inn": {
+          "expected": "7700004127",
+          "rules": null
+        }
+      }
+    },
+    {
+      "case": "14_p2_waybill",
+      "ocr_sha256": "9b576386111cd3f11442dcd4e19db1180ce7927b71bdab33497c35bd639ed850",
+      "differences": {}
+    },
+    {
+      "case": "15_p1_service_act",
+      "ocr_sha256": "d398c00bf80b5afcd9db5ee5ad4917e6d49568c885e932393e51e12321562e82",
+      "differences": {
+        "total": {
+          "expected": 142600.0,
+          "rules": null
+        }
+      }
+    },
+    {
+      "case": "15_p2_tax_invoice",
+      "ocr_sha256": "b4195c2c5f14cbd1af718fb3f2e6dfcbaa9707cd50aacc24133aef7ad34f3c06",
+      "differences": {
+        "inn": {
+          "expected": "7701456120",
+          "rules": null
+        },
+        "total": {
+          "expected": 142600.0,
+          "rules": null
+        }
+      }
+    }
+  ]
+}

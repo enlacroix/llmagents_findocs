@@ -1,0 +1,10 @@
+[
+  {"case": "correct_payment", "amount": 240071.60, "sources": ["invoice"], "status": "approved", "check": "matched", "difference": "0.0", "evidence": [1]},
+  {"case": "overpayment", "amount": 268914, "sources": ["invoice"], "status": "needs_review", "check": "overpayment", "difference": "28842.4", "evidence": [1]},
+  {"case": "partial_payment", "amount": 120000, "sources": ["invoice"], "status": "needs_review", "check": "partial_payment", "difference": "-120071.6", "evidence": [1]},
+  {"case": "invoice_missing", "amount": 240071.60, "sources": [], "status": "needs_review", "check": "missing_invoice", "evidence": []},
+  {"case": "same_number_different_supplier", "amount": 240071.60, "sources": ["other_supplier"], "status": "needs_review", "check": "missing_invoice", "evidence": []},
+  {"case": "ambiguous_invoice", "amount": 240071.60, "sources": ["invoice", "duplicate"], "status": "needs_review", "check": "ambiguous", "evidence": [1, 2]},
+  {"case": "different_currency", "amount": 240071.60, "sources": ["different_currency"], "status": "needs_review", "check": "incomplete", "evidence": [1]},
+  {"case": "payment_without_invoice_reference", "amount": 240071.60, "purpose": "Перечисление обязательных платежей", "sources": [], "status": "approved", "check": null, "evidence": []}
+]

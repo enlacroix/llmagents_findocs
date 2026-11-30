@@ -76,6 +76,7 @@ def process_pdf(pdf_path: Path, pages: list[int] | None = None, fresh_ocr: bool 
                 "agent_steps": len(decision.calls),
             },
             "agent_trace": decision.trace,
+            "payment_checks": decision.payment_checks,
             "extracted": extraction.data,
             "data": decision.data,
         }, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
