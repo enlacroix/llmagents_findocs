@@ -144,6 +144,7 @@ def document(document_id: int) -> dict:
         **row,
         "ocr_text": ocr_file.read_text(encoding="utf-8") if ocr_file.exists() else None,
         "agent_trace": result.get("agent_trace", []),
+        "payment_checks": result.get("payment_checks", []),
         "corrections": result.get("corrections", {}),
         "stats": result.get("stats", {}),
         "has_image": _source_path(row["source_file"]) is not None,

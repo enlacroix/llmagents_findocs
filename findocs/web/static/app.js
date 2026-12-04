@@ -48,7 +48,7 @@ const STAGES = {
   agent: { title: "Агент проверяет документ…", icon: "agent", step: 2 },
 };
 
-const ISSUE_CODES = { schema: "схема", format: "формат", date: "дата", arithmetic: "арифметика" };
+const ISSUE_CODES = { schema: "схема", format: "формат", date: "дата", arithmetic: "арифметика", payment_reconciliation: "сверка платежа" };
 
 function verdictIcon(doc) {
   if (doc.status === "approved") return "good";
@@ -315,6 +315,17 @@ function renderTrace(trace) {
   }).join("");
 }
 
+function renderPaymentChecks(checks) {
+  if (!checks.length) return "";
+  const amount = (value, currency) => value == null ? "—" : `${money(value)} ${esc(currency || "")}`;
+  return `<fieldset class="fieldset"><legend>Сверка платежей со счетами</legend>${checks.map((check) => `
+    <p>${esc(check.message)}<br>Платёж: ${amount(check.payment_amount, check.currency)}.</p>
+    ${check.sources.length ? `<ul>${check.sources.map((source) => `<li>
+      <a href="/api/documents/${encodeURIComponent(source.id)}/image" target="_blank" rel="noopener">${esc(source.source_file)}, стр. ${esc(source.page)}</a>
+      — ${amount(source.amount, source.currency)}${source.status === "needs_review" ? " · счёт на ручной проверке" : ""}
+    </li>`).join("")}</ul>` : ""}`).join("")}</fieldset>`;
+}
+
 async function openDetails(id) {
   const doc = await api(`/api/documents/${id}`);
   const verdict = verdictIcon(doc);
@@ -344,7 +355,7 @@ async function openDetails(id) {
       <dt>Итого</dt><dd>${totals && totals.total != null ? `${money(totals.total)} ${esc(doc.data.currency || "")}` : "—"}</dd>
       <dt>Исправлено агентом</dt><dd>${Object.keys(doc.corrections || {}).length ? esc(JSON.stringify(doc.corrections)) : "ничего"}</dd>
       <dt>Обработка</dt><dd>${seconds.toFixed(1)} с · ${tokens.toLocaleString("ru-RU")} токенов · шагов агента: ${stats.agent_steps ?? "—"}</dd>
-    </dl>`;
+    </dl>${renderPaymentChecks(doc.payment_checks || [])}`;
 
   $("#dtab-fields").innerHTML = `<div class="tree">${doc.data ? renderTree(doc.data) : '<div class="empty">Нет данных</div>'}</div>`;
 
