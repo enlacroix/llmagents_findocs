@@ -53,9 +53,9 @@ docker compose run --rm app python -m findocs corporative_docs/scans
 docker compose run --rm app python -m findocs.evaluate
 ```
 
-### Внешнее демо через ngrok
+## Разворачивание во внешнем контуре
 
-После локального запуска настройте клиент [ngrok](https://ngrok.com/docs/gateway/endpoints/agent-cli-quickstart) и выполните `ngrok http 8000`. Клиент покажет внешний HTTPS-адрес в строке `Forwarding`. При первом открытии ссылки браузер может показать кнопку **Visit Site**. Для проверки достаточно встроенных синтетических образцов.
+Ссылка на сервис: [Я, Ревизор](https://uproot-symphony-playmaker.ngrok-free.dev/).
 
 ## Как это работает
 
