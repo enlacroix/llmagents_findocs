@@ -4,6 +4,10 @@
 
 Проект для курса по LLM-агентам. Идея и первая версия системы описаны в [презентации MVP](https://drive.google.com/file/d/1TNP6FLjyy-7y-FQ5iMkkqxYRJx7k2UEr/view). Результаты финальной версии опубликованы в [отчёте об экспериментах](experiments/README.md).
 
+## Разворачивание во внешнем контуре
+
+Ссылка на сервис: [Я, Ревизор](https://uproot-symphony-playmaker.ngrok-free.dev/).
+
 ## Команда
 
 | Участник | GitHub | Роль |
@@ -52,10 +56,6 @@ docker compose run --rm app python -m findocs corporative_docs/scans
 ```bash
 docker compose run --rm app python -m findocs.evaluate
 ```
-
-## Разворачивание во внешнем контуре
-
-Ссылка на сервис: [Я, Ревизор](https://uproot-symphony-playmaker.ngrok-free.dev/).
 
 ## Как это работает
 
