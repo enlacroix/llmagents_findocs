@@ -315,15 +315,66 @@ function renderTrace(trace) {
   }).join("");
 }
 
+function scanLink(source) {
+  return `<a href="/api/documents/${encodeURIComponent(source.id)}/image" target="_blank" rel="noopener">${esc(source.source_file)}, стр. ${esc(source.page)}</a>`;
+}
+
 function renderPaymentChecks(checks) {
   if (!checks.length) return "";
   const amount = (value, currency) => value == null ? "—" : `${money(value)} ${esc(currency || "")}`;
   return `<fieldset class="fieldset"><legend>Сверка платежей со счетами</legend>${checks.map((check) => `
     <p>${esc(check.message)}<br>Платёж: ${amount(check.payment_amount, check.currency)}.</p>
     ${check.sources.length ? `<ul>${check.sources.map((source) => `<li>
-      <a href="/api/documents/${encodeURIComponent(source.id)}/image" target="_blank" rel="noopener">${esc(source.source_file)}, стр. ${esc(source.page)}</a>
+      ${scanLink(source)}
       — ${amount(source.amount, source.currency)}${source.status === "needs_review" ? " · счёт на ручной проверке" : ""}
     </li>`).join("")}</ul>` : ""}`).join("")}</fieldset>`;
+}
+
+function renderReviewQuestion(id) {
+  const panel = $("#dtab-question");
+  panel.innerHTML = `
+    <form class="review-question">
+      <label for="review-question-input">Что уточнить по этой проверке?</label>
+      <div class="review-question-controls">
+        <input id="review-question-input" name="question" type="text" maxlength="300" required autocomplete="off">
+        <button type="submit" class="btn default">Спросить</button>
+      </div>
+      <div class="review-question-controls">
+        <button type="button" class="btn" data-question-example>Где источник расхождения?</button>
+        <button type="button" class="btn" data-question-example>Какого документа не хватает?</button>
+      </div>
+      <div class="review-answer" role="status"></div>
+    </form>`;
+  const form = $("form", panel);
+  const input = form.elements.question;
+  const submit = $("[type=submit]", form);
+  const reply = $(".review-answer", form);
+  for (const example of $$("[data-question-example]", form)) {
+    example.addEventListener("click", () => {
+      input.value = example.textContent;
+      input.focus();
+    });
+  }
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question || submit.disabled) return;
+    submit.disabled = true;
+    reply.textContent = "Агент готовит ответ…";
+    try {
+      const result = await api(`/api/documents/${id}/question`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question}),
+      });
+      reply.innerHTML = `<p>${esc(result.answer)}</p>${result.sources.length
+        ? `<ul>${result.sources.map(source => `<li>${scanLink(source)}</li>`).join("")}</ul>` : ""}`;
+    } catch (error) {
+      reply.textContent = error.message;
+    } finally {
+      submit.disabled = false;
+    }
+  });
 }
 
 async function openDetails(id) {
@@ -365,6 +416,7 @@ async function openDetails(id) {
     : `<div class="empty">Ошибок в форматах, датах и суммах нет.${doc.status === "needs_review" ? "<br>Реквизиты расходятся со справочником, подробности на вкладке «Ход проверки»." : ""}</div>`;
 
   $("#dtab-trace").innerHTML = renderTrace(doc.agent_trace || []);
+  renderReviewQuestion(id);
   $("#dtab-ocr").innerHTML = doc.ocr_text ? `<pre class="ocr">${esc(doc.ocr_text)}</pre>` : `<div class="empty">Текст OCR не найден</div>`;
   $("#dtab-scan").innerHTML = doc.has_image ? `<img class="scan" alt="Скан страницы" loading="lazy" src="/api/documents/${id}/image">` : `<div class="empty">Исходный PDF не найден</div>`;
 

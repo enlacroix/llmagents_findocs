@@ -9,8 +9,10 @@ import pypdfium2 as pdfium
 from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
+from openai import APIError
+from pydantic import BaseModel, Field
 
-from findocs import config, db, evaluate, pdf
+from findocs import config, db, evaluate, pdf, review_questions
 from findocs.pipeline import process_pdf
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -24,6 +26,10 @@ app.mount("/icons", StaticFiles(directory=config.ICONS_DIR), name="icons")
 
 _jobs: dict[str, dict] = {}
 _jobs_lock = threading.Lock()
+
+
+class ReviewQuestion(BaseModel):
+    question: str = Field(min_length=1, max_length=300)
 
 
 def _update_job(job_id: str, **fields) -> None:
@@ -158,6 +164,18 @@ def document_image(document_id: int) -> Response:
     if path is None:
         raise HTTPException(404, "Скан не найден")
     return Response(_page_png(path, row["page"], path.stat().st_mtime), media_type="image/png")
+
+
+@app.post("/api/documents/{document_id}/question")
+def ask_review_question(document_id: int, payload: ReviewQuestion) -> dict:
+    question = payload.question.strip()
+    if not question:
+        raise HTTPException(422, "Введите вопрос о проверке")
+    details = document(document_id)
+    try:
+        return review_questions.answer_question(details, question)
+    except (APIError, ValueError) as error:
+        raise HTTPException(502, "Агент не смог ответить. Попробуйте ещё раз.") from error
 
 
 @app.get("/api/queue")

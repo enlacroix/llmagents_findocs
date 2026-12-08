@@ -449,6 +449,14 @@ hr.groove { border: 0; border-top: 1px solid var(--line); border-bottom: 1px sol
 }
 .fieldset legend { padding: 0 4px; color: var(--umber); font-weight: bold; }
 
+.review-question { max-width: 640px; }
+.review-question label { display: block; font-weight: bold; margin-bottom: 8px; }
+.review-question-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.review-question input { flex: 1; min-width: 160px; padding: 5px 8px; font: inherit; }
+.review-answer:not(:empty) { margin-top: 12px; padding: 10px 12px; background: #fff; border-left: 3px solid var(--gold); }
+.review-answer p { margin: 0; white-space: pre-wrap; }
+.review-answer ul { margin: 8px 0 0; padding-left: 20px; }
+
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chip { padding: 0 6px; border: 1px solid var(--accent); border-radius: 2px; font: 12px var(--font-mono); color: var(--accent-deep); background: #fff; }
 
