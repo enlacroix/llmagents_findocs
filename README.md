@@ -8,6 +8,8 @@
 
 Ссылка на сервис: [Я, Ревизор](https://uproot-symphony-playmaker.ngrok-free.dev/).
 
+[Финальная презентация](https://drive.google.com/file/d/1AQwGB1LD94_0P2SjPAqk1fkdQWL6c4Hb/view).
+
 ## Команда
 
 | Участник | GitHub | Роль |
